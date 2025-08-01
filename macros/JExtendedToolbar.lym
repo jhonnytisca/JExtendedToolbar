@@ -22,21 +22,29 @@
   mw = app.main_window
   menu = mw.menu
   
-  actions = [
-    {name: "Change\nLayer", link: "edit_menu.selection_menu.change_layer", icon_path: nil, slug: "e_ch_layer"},
-    {name: "Align", link: "edit_menu.selection_menu.align", icon_path: nil, slug: "e_align"},
-    ]
+  conf_path = app.application_data_path
+  jet_path = File.join(conf_path,"salt","JExtendedToolbar")
   
+  actions = [
+    {name: "Move by", link: "edit_menu.selection_menu.move_by", icon_path: "icons/move_by.png", slug: "e_move_by"},
+    {name: "Change\nLayer", link: "edit_menu.selection_menu.change_layer", icon_path: "", slug: "e_ch_layer"},
+    {name: "Align", link: "edit_menu.selection_menu.align", icon_path: "", slug: "e_align"},
+    ]
+    
+menu.insert_separator("@toolbar.end", "j_sep") unless menu.is_valid?("@toolbar.j_sep")
+
   actions.each do |action|
   
     a = Action.new
-    a.title = action[:name]
-    a.icon = action[:icon_path] unless action[:icon_path].nil?
+    
+    a.title = action[:name]  
+    
+    icon_path = File.join(jet_path,action[:icon_path])
+    a.icon = icon_path
     a.on_triggered { menu.action(action[:link]).trigger }
     
     menu.insert_item("@toolbar.end",action[:slug], a)
   end
 
-end
-</text>
+end</text>
 </klayout-macro>
