@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<klayout-macro>
+ <description>Main</description>
+ <version>1</version>
+ <category/>
+ <prolog/>
+ <epilog/>
+ <doc/>
+ <autorun>true</autorun>
+ <autorun-early>false</autorun-early>
+ <priority>0</priority>
+ <shortcut/>
+ <show-in-menu>false</show-in-menu>
+ <group-name/>
+ <menu-path/>
+ <interpreter>ruby</interpreter>
+ <dsl-interpreter-name/>
+ <text>module JExtendedToolbar
+ 
+  include RBA
+  app = Application.instance
+  mw = app.main_window
+  menu = mw.menu
+  
+  actions = [
+    {name: "Change\nLayer", link: "edit_menu.selection_menu.change_layer", icon_path: nil, slug: "e_ch_layer"},
+    {name: "Align", link: "edit_menu.selection_menu.align", icon_path: nil, slug: "e_align"},
+    ]
+  
+  actions.each do |action|
+  
+    a = Action.new
+    a.title = action[:name]
+    a.icon = action[:icon_path] unless action[:icon_path].nil?
+    a.on_triggered { menu.action(action[:link]).trigger }
+    
+    menu.insert_item("@toolbar.end",action[:slug], a)
+  end
+
+end
+</text>
+</klayout-macro>
